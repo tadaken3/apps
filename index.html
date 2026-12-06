@@ -248,6 +248,78 @@
             border-color: var(--accent);
             color: var(--accent);
         }
+        .app-status {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.35rem 0.9rem;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+        .app-note {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #666;
+        }
+        .app-screenshot.is-pixel { image-rendering: pixelated; }
+
+        /* Output Section */
+        .output-group-title {
+            margin: 0;
+            padding: 1.5rem 3rem 0.8rem;
+            opacity: 0.6;
+        }
+        .output-group + .output-group { border-top: var(--border-width) solid var(--border); }
+        .output-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.6rem 3rem;
+            border-top: 1px solid #ccc;
+            color: inherit;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+        }
+        a.output-item:hover { background: var(--text); color: #fff; }
+        .output-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 900;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+        .output-meta {
+            margin: 0.5rem 0 0;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            opacity: 0.7;
+        }
+        .output-arrow { font-size: 1.5rem; font-weight: 900; }
+        .output-badge {
+            padding: 0.35rem 0.9rem;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+        }
+        .output-more {
+            display: inline-block;
+            margin: 0.5rem 3rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 4px;
+        }
+        .output-more:hover { border-color: var(--accent); color: var(--accent); }
 
 
         /* Brand Story Section */
@@ -327,6 +399,11 @@
             .app-title { font-size: 1.6rem; }
             .app-desc { font-size: 0.95rem; }
 
+            .output-group-title { padding: 1.2rem 1.5rem 0.6rem; }
+            .output-item { padding: 1.3rem 1.5rem; gap: 1rem; }
+            .output-title { font-size: 1.15rem; }
+            .output-more { margin: 0.5rem 1.5rem 1.5rem; }
+
             .story-content { padding: 2rem 1.5rem; }
             .story-headline { font-size: 1.8rem; }
             .story-paragraph { font-size: 1rem; }
@@ -382,7 +459,7 @@
     <section class="grid-section">
         <div class="sticky-col">
             <span class="u-caps">02 / Apps</span>
-            <div class="u-caps">iOS Applications</div>
+            <div class="u-caps">Apps &amp; Games</div>
         </div>
         <div class="content-col" id="works-container">
         </div>
@@ -395,6 +472,15 @@
         </div>
         <div class="content-col">
             <div class="story-content" id="story-content"></div>
+        </div>
+    </section>
+
+    <section class="grid-section">
+        <div class="sticky-col">
+            <span class="u-caps">04 / Output</span>
+            <div class="u-caps">Talks &amp; Writing</div>
+        </div>
+        <div class="content-col" id="output-container">
         </div>
     </section>
 
@@ -433,7 +519,7 @@
             heroSub: "人生は、日常の小さな選択でできている。",
 
             // 流れる文字
-            marquee: "BETTER CHOICES / BETTER LIFE / iOS APPS / DAILY EXPERIENCE / ",
+            marquee: "BETTER CHOICES / BETTER LIFE / iOS APPS / GAMES / TALKS / WRITING / ",
 
             // Philosophyセクション
             lead: "日常の選択を、<br>楽しい体験に変える。<br>小さな積み重ねが、人生を変える。",
@@ -454,19 +540,19 @@
             // アプリ情報
             apps: [
                 {
-                    title: "旬で選ぶ買い物メモ",
-                    subtitle: "美味しい食材、旬の食材がすぐにわかる",
-                    description: "旬の食材がすぐにわかる買い物メモアプリ。美味しい食材を選んで、毎日の食卓を豊かに。",
-                    screenshot: "image/shun_memo.png",
-                    appUrl: "https://apps.apple.com/jp/app/%E6%97%AC%E3%81%A7%E9%81%B8%E3%81%B6%E8%B2%B7%E3%81%84%E7%89%A9%E3%83%A1%E3%83%A2-%E7%BE%8E%E5%91%B3%E3%81%97%E3%81%84%E9%A3%9F%E6%9D%90-%E6%97%AC%E3%81%AE%E9%A3%9F%E6%9D%90%E3%81%8C%E3%81%99%E3%81%90%E3%81%AB%E3%82%8F%E3%81%8B%E3%82%8B/id6757065543",
-                    platform: "iOS"
-                },
-                {
                     title: "Your Time",
                     subtitle: "寿命を見える化し、目標に集中",
                     description: "残り時間を可視化し、人生の有限性に気づく。「やるべきこと」ではなく「やりたいこと」に時間を使うためのアプリ。",
                     screenshot: "image/your_time.png",
                     appUrl: "https://apps.apple.com/jp/app/your-time-%E5%AF%BF%E5%91%BD%E3%82%92%E8%A6%8B%E3%81%88%E3%82%8B%E5%8C%96%E3%81%97-%E7%9B%AE%E6%A8%99%E3%81%AB%E9%9B%86%E4%B8%AD/id6745560143",
+                    platform: "iOS"
+                },
+                {
+                    title: "旬で選ぶ買い物メモ",
+                    subtitle: "美味しい食材、旬の食材がすぐにわかる",
+                    description: "旬の食材がすぐにわかる買い物メモアプリ。美味しい食材を選んで、毎日の食卓を豊かに。",
+                    screenshot: "image/shun_memo.png",
+                    appUrl: "https://apps.apple.com/jp/app/%E6%97%AC%E3%81%A7%E9%81%B8%E3%81%B6%E8%B2%B7%E3%81%84%E7%89%A9%E3%83%A1%E3%83%A2-%E7%BE%8E%E5%91%B3%E3%81%97%E3%81%84%E9%A3%9F%E6%9D%90-%E6%97%AC%E3%81%AE%E9%A3%9F%E6%9D%90%E3%81%8C%E3%81%99%E3%81%90%E3%81%AB%E3%82%8F%E3%81%8B%E3%82%8B/id6757065543",
                     platform: "iOS"
                 },
                 {
@@ -484,6 +570,48 @@
                     screenshot: "image/zen_timer.png",
                     appUrl: "https://apps.apple.com/jp/app/%E8%B6%85%E9%9B%86%E4%B8%AD%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC-%E5%8B%89%E5%BC%B7-%E4%BB%95%E4%BA%8B%E3%81%AB%E9%9B%86%E4%B8%AD%E5%8A%9B%E3%82%92/id6743546176",
                     platform: "iOS"
+                },
+                {
+                    title: "THE SAUNA",
+                    subtitle: "サウナ経営シミュレーション",
+                    description: "立地を選んで店を開き、施設の建設、スタッフの雇用、料金設定で全国ランキング1位を目指す経営シミュレーション。つくる・あたためる・ととのえる。",
+                    screenshot: "image/the_sauna.png",
+                    pixelArt: true,
+                    status: "開発中",
+                    // TestFlightの公開リンク（https://testflight.apple.com/join/...）を入れるとボタンになる
+                    testflightUrl: "",
+                    platform: "iOS"
+                }
+            ],
+
+            // アウトプット（本・登壇・記事）
+            // url を空にするとリンクなしの行になる。スライド個別のURLが分かれば url を差し替える
+            outputs: [
+                {
+                    label: "Book",
+                    items: [
+                        { title: "サウナ駆動開発", meta: "執筆中。技術書典22で物理本を頒布予定。", badge: "執筆中", url: "" }
+                    ]
+                },
+                {
+                    label: "Talks / Speaker Deck",
+                    moreLabel: "Speaker Deckですべて見る →",
+                    moreUrl: "https://speakerdeck.com/kent_code3",
+                    items: [
+                        { title: "個人開発のすすめ", meta: "Speaker Deck", url: "https://speakerdeck.com/kent_code3" },
+                        { title: "コンセプト動画駆動開発", meta: "Speaker Deck", url: "https://speakerdeck.com/kent_code3" },
+                        { title: "MacなしでiOSアプリを開発する", meta: "Speaker Deck", url: "https://speakerdeck.com/kent_code3" }
+                    ]
+                },
+                {
+                    label: "Articles / note",
+                    moreLabel: "noteですべて読む →",
+                    moreUrl: "https://note.com/ken_t_code",
+                    items: [
+                        { title: "個人開発で暮らしたい #1｜ASOが効き始めた月の記録", meta: "note", url: "https://note.com/ken_t_code/n/nca7f2a17408d" },
+                        { title: "2025年の個人開発を振り返る", meta: "note", url: "https://note.com/ken_t_code/n/n66b5837d83bc" },
+                        { title: "RevenueCat主催の「バイブコーディングカフェ」に参加してきました #Day1", meta: "note", url: "https://note.com/ken_t_code/n/ncfe59f626f1a" }
+                    ]
                 }
             ],
 
@@ -542,19 +670,52 @@
                 const el = document.createElement('div');
                 el.className = 'app-card';
 
+                const linkUrl = app.appUrl || app.testflightUrl;
+                const shot = `<img src="${app.screenshot}" class="app-screenshot${app.pixelArt ? ' is-pixel' : ''}" alt="${app.title}">`;
+                let action = '';
+                if (app.appUrl) {
+                    action = `<a href="${app.appUrl}" class="app-link" target="_blank" rel="noopener">App Storeで見る →</a>`;
+                } else if (app.testflightUrl) {
+                    action = `<a href="${app.testflightUrl}" class="app-link" target="_blank" rel="noopener">TestFlightで試す →</a>`;
+                } else {
+                    action = `<span class="app-note">TestFlightでテスト配信中</span>`;
+                }
+
                 el.innerHTML = `
-                    <a href="${app.appUrl}" class="app-screenshot-container" target="_blank" rel="noopener">
-                        <img src="${app.screenshot}" class="app-screenshot" alt="${app.title}">
-                    </a>
+                    ${linkUrl
+                        ? `<a href="${linkUrl}" class="app-screenshot-container" target="_blank" rel="noopener">${shot}</a>`
+                        : `<div class="app-screenshot-container" style="cursor: default;">${shot}</div>`}
+                    ${app.status ? `<span class="app-status">${app.status}</span>` : ''}
                     <h3 class="app-title">${app.title}</h3>
                     <p class="app-subtitle">${app.subtitle}</p>
                     <p class="app-desc">${app.description}</p>
-                    <span class="app-platform"><i class="fa-brands fa-apple"></i> ${app.platform}</span>
-                    <a href="${app.appUrl}" class="app-link" target="_blank" rel="noopener">App Storeで見る →</a>
+                    <div><span class="app-platform"><i class="fa-brands fa-apple"></i> ${app.platform}</span></div>
+                    ${action}
                 `;
 
                 worksCont.appendChild(el);
             });
+
+            // Output生成（本・登壇・記事）
+            const outputCont = document.getElementById('output-container');
+            outputCont.innerHTML = config.outputs.map(group => `
+                <div class="output-group">
+                    <h3 class="output-group-title u-caps">${group.label}</h3>
+                    ${group.items.map(item => {
+                        const body = `
+                            <div>
+                                <p class="output-title">${item.title}</p>
+                                <p class="output-meta">${item.meta}</p>
+                            </div>
+                            ${item.badge ? `<span class="output-badge">${item.badge}</span>` : (item.url ? '<span class="output-arrow">→</span>' : '')}
+                        `;
+                        return item.url
+                            ? `<a class="output-item" href="${item.url}" target="_blank" rel="noopener noreferrer">${body}</a>`
+                            : `<div class="output-item">${body}</div>`;
+                    }).join('')}
+                    ${group.moreUrl ? `<a class="output-more" href="${group.moreUrl}" target="_blank" rel="noopener noreferrer">${group.moreLabel}</a>` : ''}
+                </div>
+            `).join('');
 
             // リンク生成（アイコン付き）
             const footLinks = document.getElementById('footer-links');

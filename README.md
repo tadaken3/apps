@@ -24,10 +24,18 @@ AXISテンプレートをベースにした、個人ポートフォリオサイ�
 - Google Fonts (Inter, Noto Sans JP)
 
 ## 📱 Apps Showcase
-- **旬で選ぶ買い物メモ**: 旬の食材がすぐにわかる買い物メモアプリ
 - **Your Time**: 寿命を見える化し、目標に集中するアプリ
+- **旬で選ぶ買い物メモ**: 旬の食材がすぐにわかる買い物メモアプリ
 - **Fit Routine**: 運動習慣を継続しやすくする記録アプリ
-- **超集中タイマー**: ポモドーロ・テクニックを活用した集中タイマー
+- **Zen Timer**: 30秒から始める集中タイマー
+- **THE SAUNA**（開発中）: サウナ経営シミュレーション。TestFlightでテスト配信中
+
+## 🎤 Output
+- **Book**: 『サウナ駆動開発』（執筆中）
+- **Talks**: Speaker Deckのスライド
+- **Articles**: noteの代表記事
+
+掲載内容は `index.html` 内の `config.apps` / `config.outputs` で編集できます。
 
 ## 🎨 Design Credit
 Template: AXIS v1.0 by Haruki Tominaga ([EYAN](https://amix-design.com/tominaga/eyan-theme/license))
