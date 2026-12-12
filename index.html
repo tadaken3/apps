@@ -555,7 +555,11 @@
                     description: "残り時間を可視化し、人生の有限性に気づく。「やるべきこと」ではなく「やりたいこと」に時間を使うためのアプリ。",
                     screenshot: "image/your_time.png",
                     appUrl: "https://apps.apple.com/jp/app/your-time-%E5%AF%BF%E5%91%BD%E3%82%92%E8%A6%8B%E3%81%88%E3%82%8B%E5%8C%96%E3%81%97-%E7%9B%AE%E6%A8%99%E3%81%AB%E9%9B%86%E4%B8%AD/id6745560143",
-                    platform: "iOS"
+                    platform: "iOS",
+                    // App Storeリンクの横に並べる追加リンク（任意）
+                    links: [
+                        { label: "開発ストーリーをnoteで読む →", url: "https://note.com/ken_t_code/n/nea3fccd2f747" }
+                    ]
                 },
                 {
                     title: "旬で選ぶ買い物メモ",
@@ -699,7 +703,10 @@
                     <p class="app-subtitle">${app.subtitle}</p>
                     <p class="app-desc">${app.description}</p>
                     <span class="app-platform"><i class="fa-brands fa-apple"></i> ${app.platform}</span>
-                    <a href="${app.appUrl}" class="app-link" target="_blank" rel="noopener">App Storeで見る →</a>
+                    <div class="app-feature-links">
+                        <a href="${app.appUrl}" class="app-link" target="_blank" rel="noopener">App Storeで見る →</a>
+                        ${(app.links || []).map(l => `<a href="${l.url}" class="app-link" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+                    </div>
                 `;
 
                 worksCont.appendChild(el);
