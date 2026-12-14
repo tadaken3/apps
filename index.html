@@ -536,7 +536,10 @@
 
             // 注目の作品（Appsセクションの先頭に大きく表示）
             featured: {
-                status: "2026年12月23日 App Storeで配信予定",
+                // releaseDate（日本時間）より前は statusBeforeRelease、当日以降は status を表示する
+                releaseDate: "2026-12-23",
+                statusBeforeRelease: "2026年12月23日 App Storeで配信予定",
+                status: "App Storeで配信中",
                 title: "THE SAUNA",
                 subtitle: "サウナ経営シミュレーション",
                 description: "小さなサウナ小屋から、全国の「今行くべき11施設」へ。サウナ室の木、水風呂の深さ、熱波師の得意技まで、自分だけのサウナを作ってお客さんをととのえる、ドット絵の経営シミュレーションゲーム。",
@@ -678,6 +681,9 @@
 
             if (config.featured) {
                 const f = config.featured;
+                // 日本時間の0時に切り替える
+                const released = !f.releaseDate || Date.now() >= new Date(`${f.releaseDate}T00:00:00+09:00`).getTime();
+                const status = released ? f.status : (f.statusBeforeRelease || f.status);
                 const el = document.createElement('div');
                 el.className = 'app-feature';
                 el.innerHTML = `
@@ -685,7 +691,7 @@
                         <img src="${f.screenshot}" alt="${f.title}のゲーム画面" width="2868" height="1320">
                     </a>
                     <div class="app-feature-body">
-                        <span class="app-status">${f.status}</span>
+                        <span class="app-status">${status}</span>
                         <h3 class="app-title">${f.title}</h3>
                         <p class="app-subtitle">${f.subtitle}</p>
                         <p class="app-desc">${f.description}</p>
