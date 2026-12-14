@@ -24,10 +24,11 @@ AXISテンプレートをベースにした、個人ポートフォリオサイ�
 - Google Fonts (Inter, Noto Sans JP)
 
 ## 📱 Apps Showcase
-- **旬で選ぶ買い物メモ**: 旬の食材がすぐにわかる買い物メモアプリ
+- **THE SAUNA**: ドット絵のサウナ経営シミュレーションゲーム（2026年12月23日配信。サイトの表記は日付で自動切り替え）
 - **Your Time**: 寿命を見える化し、目標に集中するアプリ
+- **旬で選ぶ買い物メモ**: 旬の食材がすぐにわかる買い物メモアプリ
 - **Fit Routine**: 運動習慣を継続しやすくする記録アプリ
-- **超集中タイマー**: ポモドーロ・テクニックを活用した集中タイマー
+- **Zen Timer**: 30秒から始める集中タイマー
 
 ## 🎨 Design Credit
 Template: AXIS v1.0 by Haruki Tominaga ([EYAN](https://amix-design.com/tominaga/eyan-theme/license))
