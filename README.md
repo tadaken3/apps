@@ -13,6 +13,7 @@ AXISテンプレートをベースにした、個人ポートフォリオサイ�
 - **Brand Story**: 「人生は、一発逆転で変わらない。」から始まるブランドストーリー
 - **Responsive Layout**: デスクトップ・モバイル両対応
 - **App Gallery**: アプリのスクリーンショットで視覚的にアピール
+- **App PV**: THE SAUNA・Your Time・旬で選ぶ買い物メモのPV（YouTube）をカード内に埋め込み
 - **Marquee Animation**: 流れるテキストによる動的な演出
 - **PWA Ready**: ホーム画面に追加してアプリのように利用可能
 
@@ -27,8 +28,8 @@ AXISテンプレートをベースにした、個人ポートフォリオサイ�
 - **THE SAUNA**: ドット絵のサウナ経営シミュレーションゲーム（2026年12月23日配信。サイトの表記は日付で自動切り替え）
 - **Your Time**: 寿命を見える化し、目標に集中するアプリ
 - **旬で選ぶ買い物メモ**: 旬の食材がすぐにわかる買い物メモアプリ
-- **Fit Routine**: 運動習慣を継続しやすくする記録アプリ
 - **Zen Timer**: 30秒から始める集中タイマー
+- **Fit Routine**: 運動習慣を継続しやすくする記録アプリ
 
 ## 🎨 Design Credit
 Template: AXIS v1.0 by Haruki Tominaga ([EYAN](https://amix-design.com/tominaga/eyan-theme/license))
