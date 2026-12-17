@@ -13,6 +13,7 @@ AXISテンプレートをベースにした、個人ポートフォリオサイ�
 - **Brand Story**: 「人生は、一発逆転で変わらない。」から始まるブランドストーリー
 - **Responsive Layout**: デスクトップ・モバイル両対応
 - **App Gallery**: アプリのスクリーンショットで視覚的にアピール
+- **App PV**: THE SAUNA・Your Time・旬で選ぶ買い物メモのPV（YouTube）をカード内に埋め込み
 - **Marquee Animation**: 流れるテキストによる動的な演出
 - **PWA Ready**: ホーム画面に追加してアプリのように利用可能
 

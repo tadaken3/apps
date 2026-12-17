@@ -281,6 +281,31 @@
         }
         .app-feature-links { display: flex; flex-wrap: wrap; gap: 0 2rem; }
 
+        /* PV（YouTube埋め込み） */
+        .app-video {
+            width: 100%;
+            margin: 0 0 1.5rem;
+        }
+        .app-video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .app-video-frame iframe {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+        .app-video-caption {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
         /* Output Section */
         .output-book {
             display: flex; align-items: center; gap: 3rem;
@@ -544,6 +569,8 @@
                 subtitle: "サウナ経営シミュレーション",
                 description: "小さなサウナ小屋から、全国の「今行くべき11施設」へ。サウナ室の木、水風呂の深さ、熱波師の得意技まで、自分だけのサウナを作ってお客さんをととのえる、ドット絵の経営シミュレーションゲーム。",
                 screenshot: "image/the_sauna.png",
+                // PV（YouTube）。主役として1本だけ載せる
+                video: { id: "ar2UGUuj09M", title: "サウナ、つくろう。『THE SAUNA』PV" },
                 platform: "iOS",
                 links: [
                     { label: "App Storeで見る →", url: "https://apps.apple.com/jp/app/id6840727844" },
@@ -559,6 +586,8 @@
                     subtitle: "寿命を見える化し、目標に集中",
                     description: "残り時間を可視化し、人生の有限性に気づく。「やるべきこと」ではなく「やりたいこと」に時間を使うためのアプリ。",
                     screenshot: "image/your_time.png",
+                    // PV（YouTube、任意）
+                    video: { id: "7ZJiWERG4Jg", title: "人生は、ぜんぶで約4,200週。『Your Time』PV" },
                     appUrl: "https://apps.apple.com/jp/app/your-time-%E5%AF%BF%E5%91%BD%E3%82%92%E8%A6%8B%E3%81%88%E3%82%8B%E5%8C%96%E3%81%97-%E7%9B%AE%E6%A8%99%E3%81%AB%E9%9B%86%E4%B8%AD/id6745560143",
                     platform: "iOS",
                     // App Storeリンクの横に並べる追加リンク（任意）
@@ -571,6 +600,7 @@
                     subtitle: "美味しい食材、旬の食材がすぐにわかる",
                     description: "旬の食材がすぐにわかる買い物メモアプリ。美味しい食材を選んで、毎日の食卓を豊かに。",
                     screenshot: "image/shun_memo.png",
+                    video: { id: "XSaDBQtb6AY", title: "どのりんごが、おいしい？『旬で選ぶ買い物メモ』PV" },
                     appUrl: "https://apps.apple.com/jp/app/%E6%97%AC%E3%81%A7%E9%81%B8%E3%81%B6%E8%B2%B7%E3%81%84%E7%89%A9%E3%83%A1%E3%83%A2-%E7%BE%8E%E5%91%B3%E3%81%97%E3%81%84%E9%A3%9F%E6%9D%90-%E6%97%AC%E3%81%AE%E9%A3%9F%E6%9D%90%E3%81%8C%E3%81%99%E3%81%90%E3%81%AB%E3%82%8F%E3%81%8B%E3%82%8B/id6757065543",
                     platform: "iOS",
                     links: [
@@ -676,6 +706,16 @@
                 <p class="story-closing">${story.closing}</p>
             `;
 
+            // PV（YouTube）の埋め込み。video がないアプリは何も出さない
+            const videoEmbed = (v) => v ? `
+                <div class="app-video">
+                    <div class="app-video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${v.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <p class="app-video-caption">${v.title}</p>
+                </div>
+            ` : '';
+
             // Apps生成（rollcake.co services風）
             const worksCont = document.getElementById('works-container');
             worksCont.className = 'apps-list';
@@ -696,6 +736,7 @@
                         <h3 class="app-title">${f.title}</h3>
                         <p class="app-subtitle">${f.subtitle}</p>
                         <p class="app-desc">${f.description}</p>
+                        ${videoEmbed(f.video)}
                         <span class="app-platform"><i class="fa-brands fa-apple"></i> ${f.platform}</span>
                         <div class="app-feature-links">
                             ${f.links.map(l => `<a href="${l.url}" class="app-link" target="_blank" rel="noopener">${l.label}</a>`).join('')}
@@ -716,6 +757,7 @@
                     <h3 class="app-title">${app.title}</h3>
                     <p class="app-subtitle">${app.subtitle}</p>
                     <p class="app-desc">${app.description}</p>
+                    ${videoEmbed(app.video)}
                     <span class="app-platform"><i class="fa-brands fa-apple"></i> ${app.platform}</span>
                     <div class="app-feature-links">
                         <a href="${app.appUrl}" class="app-link" target="_blank" rel="noopener">App Storeで見る →</a>
