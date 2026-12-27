@@ -281,6 +281,27 @@
         }
         .app-feature-links { display: flex; flex-wrap: wrap; gap: 0 2rem; }
 
+        /* 実績（ランキングなど） */
+        .app-achievements { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.5rem; }
+        .app-achievement {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1.2rem;
+            border: var(--border-width) solid var(--border);
+            background: #fff;
+        }
+        .app-achievement-value {
+            font-size: 2.6rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .app-achievement-label { font-size: 0.9rem; font-weight: 700; line-height: 1.6; }
+        .app-achievement-label small { display: block; font-size: 0.75rem; font-weight: 400; opacity: 0.65; }
+
         /* PV（YouTube埋め込み） */
         .app-video {
             width: 100%;
@@ -567,6 +588,10 @@
                 status: "App Storeで配信中",
                 title: "THE SAUNA",
                 subtitle: "サウナ経営シミュレーション",
+                // 実績。value を大きく表示する
+                achievements: [
+                    { value: "7位", label: "配信初日 App Storeランキング", note: "有料ゲーム・ストラテジー（2026年12月23日）" }
+                ],
                 description: "小さなサウナ小屋から、全国の「今行くべき11施設」へ。サウナ室の木、水風呂の深さ、熱波師の得意技まで、自分だけのサウナを作ってお客さんをととのえる、ドット絵の経営シミュレーションゲーム。",
                 screenshot: "image/the_sauna.png",
                 // PV（YouTube）。主役として1本だけ載せる
@@ -575,7 +600,8 @@
                 links: [
                     { label: "App Storeで見る →", url: "https://apps.apple.com/jp/app/id6840727844" },
                     { label: "公式サイトを見る →", url: "https://the-sauna.app/" },
-                    { label: "開発の経緯をnoteで読む →", url: "https://note.com/ken_t_code/n/nc1a0a74b258c" }
+                    { label: "開発の経緯をnoteで読む →", url: "https://note.com/ken_t_code/n/nc1a0a74b258c" },
+                    { label: "初日7位までの話をnoteで読む →", url: "https://note.com/ken_t_code/n/n8e2b1c712dd5" }
                 ]
             },
 
@@ -651,6 +677,7 @@
                         title: "note",
                         more: { label: "noteですべて見る", url: "https://note.com/ken_t_code" },
                         items: [
+                            { title: "個人開発のサウナ経営ゲームが、配信初日にストアランキング7位になるまでにやったこと", url: "https://note.com/ken_t_code/n/n8e2b1c712dd5" },
                             { title: "僕の人生を変えた一冊の本。そして、誰かの人生を変える一つのアプリ", url: "https://note.com/ken_t_code/n/nea3fccd2f747" },
                             { title: "ゲームの会社の経理だったボクが、サウナ経営ゲームを作っている話", url: "https://note.com/ken_t_code/n/nc1a0a74b258c" },
                             { title: "iPhoneとChromebookだけでiOSアプリを開発している話", url: "https://note.com/ken_t_code/n/n302fbc2d22bc" }
@@ -735,6 +762,14 @@
                         <span class="app-status">${status}</span>
                         <h3 class="app-title">${f.title}</h3>
                         <p class="app-subtitle">${f.subtitle}</p>
+                        ${released && f.achievements && f.achievements.length ? `
+                        <div class="app-achievements">
+                            ${f.achievements.map(a => `
+                            <div class="app-achievement">
+                                <span class="app-achievement-value">${a.value}</span>
+                                <span class="app-achievement-label">${a.label}${a.note ? `<small>${a.note}</small>` : ''}</span>
+                            </div>`).join('')}
+                        </div>` : ''}
                         <p class="app-desc">${f.description}</p>
                         ${videoEmbed(f.video)}
                         <span class="app-platform"><i class="fa-brands fa-apple"></i> ${f.platform}</span>
