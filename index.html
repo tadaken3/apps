@@ -299,6 +299,9 @@
             color: var(--accent);
             white-space: nowrap;
         }
+        .app-achievement-rank { display: flex; align-items: center; gap: 0.15rem; }
+        .laurel { width: 1.6rem; height: 3.3rem; flex: none; color: var(--text); }
+        .laurel-right { transform: scaleX(-1); }
         .app-achievement-label { font-size: 0.9rem; font-weight: 700; line-height: 1.6; }
         .app-achievement-label small { display: block; font-size: 0.75rem; font-weight: 400; opacity: 0.65; }
 
@@ -590,7 +593,7 @@
                 subtitle: "サウナ経営シミュレーション",
                 // 実績。value を大きく表示する
                 achievements: [
-                    { value: "7位", label: "配信初日 App Storeランキング", note: "有料ゲーム・ストラテジー（2026年12月23日）" }
+                    { value: "7位", laurel: true, label: "配信初日 App Storeランキング", note: "有料ゲーム・ストラテジー（2026年12月23日）" }
                 ],
                 description: "小さなサウナ小屋から、全国の「今行くべき11施設」へ。サウナ室の木、水風呂の深さ、熱波師の得意技まで、自分だけのサウナを作ってお客さんをととのえる、ドット絵の経営シミュレーションゲーム。",
                 screenshot: "image/the_sauna.png",
@@ -699,6 +702,9 @@
             ]
         };
 
+        // 実績の左右に添える月桂樹（細い線、文字色1色）
+        const LAUREL_SVG = '<svg class="laurel" viewBox="0 0 40 82" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M30 78 C 8 62, 4 30, 18 4"/><ellipse cx="14.5" cy="68.9" rx="7.5" ry="3.0" transform="rotate(-168 14.5 68.9)"/><ellipse cx="21.6" cy="64.4" rx="6.0" ry="2.4" transform="rotate(-92 21.6 64.4)"/><ellipse cx="8.9" cy="56.8" rx="6.9" ry="3.0" transform="rotate(-153 8.9 56.8)"/><ellipse cx="16.3" cy="54.5" rx="5.5" ry="2.4" transform="rotate(-77 16.3 54.5)"/><ellipse cx="6.3" cy="43.8" rx="6.3" ry="3.0" transform="rotate(-140 6.3 43.8)"/><ellipse cx="13.3" cy="43.4" rx="5.0" ry="2.4" transform="rotate(-64 13.3 43.4)"/><ellipse cx="6.4" cy="30.5" rx="5.7" ry="3.0" transform="rotate(-127 6.4 30.5)"/><ellipse cx="12.7" cy="31.5" rx="4.6" ry="2.4" transform="rotate(-51 12.7 31.5)"/><ellipse cx="9.2" cy="17.2" rx="5.1" ry="3.0" transform="rotate(-116 9.2 17.2)"/><ellipse cx="14.5" cy="19.2" rx="4.1" ry="2.4" transform="rotate(-40 14.5 19.2)"/><ellipse cx="19.5" cy="2.0" rx="5" ry="2.4" transform="rotate(-70 19.5 2.0)"/></g></svg>';
+
         // ==========================================
         // ▼ 初期化処理
         // ==========================================
@@ -766,7 +772,9 @@
                         <div class="app-achievements">
                             ${f.achievements.map(a => `
                             <div class="app-achievement">
-                                <span class="app-achievement-value">${a.value}</span>
+                                ${a.laurel
+                                    ? `<span class="app-achievement-rank">${LAUREL_SVG.replace('class="laurel"', 'class="laurel laurel-left"')}<span class="app-achievement-value">${a.value}</span>${LAUREL_SVG.replace('class="laurel"', 'class="laurel laurel-right"')}</span>`
+                                    : `<span class="app-achievement-value">${a.value}</span>`}
                                 <span class="app-achievement-label">${a.label}${a.note ? `<small>${a.note}</small>` : ''}</span>
                             </div>`).join('')}
                         </div>` : ''}
