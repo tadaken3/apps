@@ -183,6 +183,19 @@
             height: 100%;
         }
         .app-card:last-child { border-bottom: none; }
+        /* パソコンの2列表示では、横に並んだカードの行（画像・タイトル…ボタン・NOTE）の高さをそろえる */
+        @media (min-width: 901px) {
+            .app-card {
+                display: grid;
+                grid-template-rows: subgrid;
+                grid-row: span 7; /* 画像・タイトル・サブタイトル・説明・PV・ボタン・NOTE */
+                row-gap: 0;
+                justify-items: center;
+                align-items: start; /* 各行の上端にそろえる（flex用の center を打ち消す） */
+                align-content: start;
+                height: auto;
+            }
+        }
 
         .app-screenshot-container {
             display: block;
@@ -296,6 +309,7 @@
         .app-btn:hover { background: var(--accent); border-color: var(--accent); }
         .app-cta .app-link { margin-top: 0.95rem; } /* ボタンの文字の高さにそろえる */
         .app-notes {
+            width: 100%;
             margin-top: 1.8rem;
             padding-top: 1rem;
             border-top: 1px solid #ddd;
@@ -309,6 +323,7 @@
             color: var(--text);
             text-decoration: none;
             line-height: 1.6;
+            text-wrap: balance; /* 2行になるときに1語だけ次の行に落ちないようにする */
             opacity: 0.8;
             transition: color 0.3s, opacity 0.3s;
         }
@@ -776,7 +791,7 @@
                     </div>
                     <p class="app-video-caption">${v.title}</p>
                 </div>
-            ` : '';
+            ` : '<div class="app-video-empty"></div>';
 
             // Apps生成（rollcake.co services風）
             const worksCont = document.getElementById('works-container');
@@ -795,7 +810,7 @@
                 <div class="app-notes">
                     <span class="app-notes-title u-caps">note</span>
                     <ul>${item.notes.map(n => `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}&nbsp;→</a></li>`).join('')}</ul>
-                </div>` : ''}
+                </div>` : '<div class="app-notes-empty"></div>'}
             `;
 
             if (config.featured) {
