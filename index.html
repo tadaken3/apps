@@ -222,17 +222,6 @@
             max-width: 500px;
             margin: 0 auto 1.5rem;
         }
-        .app-platform {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.85rem;
-            color: #666;
-            padding: 0.5rem 1rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            margin-right: 0.5rem;
-        }
         .app-link {
             display: inline-block;
             margin-top: 1.5rem;
@@ -284,10 +273,12 @@
         .app-cta {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
+            align-items: flex-start;
             gap: 1rem 1.8rem;
-            margin-top: 2.5rem;
+            margin-top: 1.5rem;
         }
+        .app-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .app-btn-note { font-size: 0.8rem; color: #666; letter-spacing: 0.05em; }
         .app-card .app-cta { justify-content: center; }
         .app-btn {
             display: inline-flex;
@@ -303,7 +294,7 @@
             transition: background 0.3s, border-color 0.3s;
         }
         .app-btn:hover { background: var(--accent); border-color: var(--accent); }
-        .app-cta .app-link { margin-top: 0; }
+        .app-cta .app-link { margin-top: 0.95rem; } /* ボタンの文字の高さにそろえる */
         .app-notes {
             margin-top: 1.8rem;
             padding-top: 1rem;
@@ -794,13 +785,16 @@
             // CTA：App Storeボタン、補助リンク、関連するnote
             const ctaBlock = (item) => `
                 <div class="app-cta">
-                    <a href="${item.appUrl}" class="app-btn" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Storeで見る</a>
+                    <div class="app-btn-wrap">
+                        <a href="${item.appUrl}" class="app-btn" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Storeで見る</a>
+                        ${item.platform ? `<span class="app-btn-note">${item.platform}専用</span>` : ''}
+                    </div>
                     ${item.site ? `<a href="${item.site.url}" class="app-link" target="_blank" rel="noopener">${item.site.label} →</a>` : ''}
                 </div>
                 ${item.notes && item.notes.length ? `
                 <div class="app-notes">
                     <span class="app-notes-title u-caps">note</span>
-                    <ul>${item.notes.map(n => `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title} →</a></li>`).join('')}</ul>
+                    <ul>${item.notes.map(n => `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}&nbsp;→</a></li>`).join('')}</ul>
                 </div>` : ''}
             `;
 
@@ -829,7 +823,6 @@
                         </div>` : ''}
                         <p class="app-desc">${f.description}</p>
                         ${videoEmbed(f.video)}
-                        <span class="app-platform"><i class="fa-brands fa-apple"></i> ${f.platform}</span>
                         ${ctaBlock(f)}
                     </div>
                 `;
@@ -848,7 +841,6 @@
                     <p class="app-subtitle">${app.subtitle}</p>
                     <p class="app-desc">${app.description}</p>
                     ${videoEmbed(app.video)}
-                    <span class="app-platform"><i class="fa-brands fa-apple"></i> ${app.platform}</span>
                     ${ctaBlock(app)}
                 `;
 
