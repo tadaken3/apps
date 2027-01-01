@@ -183,6 +183,19 @@
             height: 100%;
         }
         .app-card:last-child { border-bottom: none; }
+        /* パソコンの2列表示では、横に並んだカードの行（画像・タイトル…ボタン・NOTE）の高さをそろえる */
+        @media (min-width: 901px) {
+            .app-card {
+                display: grid;
+                grid-template-rows: subgrid;
+                grid-row: span 7; /* 画像・タイトル・サブタイトル・説明・PV・ボタン・NOTE */
+                row-gap: 0;
+                justify-items: center;
+                align-items: start; /* 各行の上端にそろえる（flex用の center を打ち消す） */
+                align-content: start;
+                height: auto;
+            }
+        }
 
         .app-screenshot-container {
             display: block;
@@ -221,17 +234,6 @@
             opacity: 0.75;
             max-width: 500px;
             margin: 0 auto 1.5rem;
-        }
-        .app-platform {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.85rem;
-            color: #666;
-            padding: 0.5rem 1rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            margin-right: 0.5rem;
         }
         .app-link {
             display: inline-block;
@@ -279,7 +281,53 @@
             font-weight: 700;
             letter-spacing: 0.08em;
         }
-        .app-feature-links { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+
+        /* CTA：主ボタン（App Store）＋補助リンク＋関連するnote */
+        .app-cta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 1rem 1.8rem;
+            margin-top: 1.5rem;
+        }
+        .app-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .app-btn-note { font-size: 0.8rem; color: #666; letter-spacing: 0.05em; }
+        .app-card .app-cta { justify-content: center; }
+        .app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.6rem;
+            background: var(--text);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: var(--border-width) solid var(--text);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .app-btn:hover { background: var(--accent); border-color: var(--accent); }
+        .app-cta .app-link { margin-top: 0.95rem; } /* ボタンの文字の高さにそろえる */
+        .app-notes {
+            width: 100%;
+            margin-top: 1.8rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+        .app-notes-title { display: block; margin-bottom: 0.4rem; opacity: 0.55; }
+        .app-notes ul { list-style: none; margin: 0; padding: 0; }
+        .app-notes a {
+            display: inline-block;
+            padding: 0.25rem 0;
+            color: var(--text);
+            text-decoration: none;
+            line-height: 1.6;
+            text-wrap: balance; /* 2行になるときに1語だけ次の行に落ちないようにする */
+            opacity: 0.8;
+            transition: color 0.3s, opacity 0.3s;
+        }
+        .app-notes a:hover { color: var(--accent); opacity: 1; }
 
         /* 実績（ランキングなど） */
         .app-achievements { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.5rem; }
@@ -597,11 +645,13 @@
                 // PV（YouTube）。主役として1本だけ載せる
                 video: { id: "ar2UGUuj09M", title: "サウナ、つくろう。『THE SAUNA』PV" },
                 platform: "iOS",
-                links: [
-                    { label: "App Storeで見る →", url: "https://apps.apple.com/jp/app/id6840727844" },
-                    { label: "公式サイトを見る →", url: "https://the-sauna.app/" },
-                    { label: "開発の経緯をnoteで読む →", url: "https://note.com/ken_t_code/n/nc1a0a74b258c" },
-                    { label: "初日7位までの話をnoteで読む →", url: "https://note.com/ken_t_code/n/n8e2b1c712dd5" }
+                appUrl: "https://apps.apple.com/jp/app/id6840727844",
+                // 補助リンク（任意）。App Storeボタンの横に文字リンクで出す
+                site: { label: "公式サイト", url: "https://the-sauna.app/" },
+                // 関連するnote（任意）。カードの下に小さく並べる。title は記事の中身が一言で分かる話題名にする
+                notes: [
+                    { title: "ゲーム会社の経理だったボクが、サウナ経営ゲームを作るまで", url: "https://note.com/ken_t_code/n/nc1a0a74b258c" },
+                    { title: "朝116位、夕方7位。配信初日までにやったこと", url: "https://note.com/ken_t_code/n/n8e2b1c712dd5" }
                 ]
             },
 
@@ -616,9 +666,9 @@
                     video: { id: "7ZJiWERG4Jg", title: "人生は、ぜんぶで約4,200週。『Your Time』PV" },
                     appUrl: "https://apps.apple.com/jp/app/your-time-%E5%AF%BF%E5%91%BD%E3%82%92%E8%A6%8B%E3%81%88%E3%82%8B%E5%8C%96%E3%81%97-%E7%9B%AE%E6%A8%99%E3%81%AB%E9%9B%86%E4%B8%AD/id6745560143",
                     platform: "iOS",
-                    // App Storeリンクの横に並べる追加リンク（任意）
-                    links: [
-                        { label: "開発ストーリーをnoteで読む →", url: "https://note.com/ken_t_code/n/nea3fccd2f747" }
+                    // 関連するnote（任意）
+                    notes: [
+                        { title: "一冊の手帳で人生が変わったから、アプリを作った", url: "https://note.com/ken_t_code/n/nea3fccd2f747" }
                     ]
                 },
                 {
@@ -629,8 +679,8 @@
                     video: { id: "XSaDBQtb6AY", title: "どのりんごが、おいしい？『旬で選ぶ買い物メモ』PV" },
                     appUrl: "https://apps.apple.com/jp/app/%E6%97%AC%E3%81%A7%E9%81%B8%E3%81%B6%E8%B2%B7%E3%81%84%E7%89%A9%E3%83%A1%E3%83%A2-%E7%BE%8E%E5%91%B3%E3%81%97%E3%81%84%E9%A3%9F%E6%9D%90-%E6%97%AC%E3%81%AE%E9%A3%9F%E6%9D%90%E3%81%8C%E3%81%99%E3%81%90%E3%81%AB%E3%82%8F%E3%81%8B%E3%82%8B/id6757065543",
                     platform: "iOS",
-                    links: [
-                        { label: "開発ストーリーをnoteで読む →", url: "https://note.com/ken_t_code/n/nc12e7b683c9e" }
+                    notes: [
+                        { title: "元・高級スーパー店員が、競合だらけの買い物メモを作った理由", url: "https://note.com/ken_t_code/n/nc12e7b683c9e" }
                     ]
                 },
                 {
@@ -640,8 +690,8 @@
                     screenshot: "image/zen_timer.png",
                     appUrl: "https://apps.apple.com/jp/app/%E8%B6%85%E9%9B%86%E4%B8%AD%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC-%E5%8B%89%E5%BC%B7-%E4%BB%95%E4%BA%8B%E3%81%AB%E9%9B%86%E4%B8%AD%E5%8A%9B%E3%82%92/id6743546176",
                     platform: "iOS",
-                    links: [
-                        { label: "リニューアルの話をnoteで読む →", url: "https://note.com/ken_t_code/n/n95ff0dd733fb" }
+                    notes: [
+                        { title: "1週間のつもりが2時間。FlutterからSwiftへ書き換えた話", url: "https://note.com/ken_t_code/n/n95ff0dd733fb" }
                     ]
                 },
                 {
@@ -741,11 +791,27 @@
                     </div>
                     <p class="app-video-caption">${v.title}</p>
                 </div>
-            ` : '';
+            ` : '<div class="app-video-empty"></div>';
 
             // Apps生成（rollcake.co services風）
             const worksCont = document.getElementById('works-container');
             worksCont.className = 'apps-list';
+
+            // CTA：App Storeボタン、補助リンク、関連するnote
+            const ctaBlock = (item) => `
+                <div class="app-cta">
+                    <div class="app-btn-wrap">
+                        <a href="${item.appUrl}" class="app-btn" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Storeで見る</a>
+                        ${item.platform ? `<span class="app-btn-note">${item.platform}専用</span>` : ''}
+                    </div>
+                    ${item.site ? `<a href="${item.site.url}" class="app-link" target="_blank" rel="noopener">${item.site.label} →</a>` : ''}
+                </div>
+                ${item.notes && item.notes.length ? `
+                <div class="app-notes">
+                    <span class="app-notes-title u-caps">note</span>
+                    <ul>${item.notes.map(n => `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}&nbsp;→</a></li>`).join('')}</ul>
+                </div>` : '<div class="app-notes-empty"></div>'}
+            `;
 
             if (config.featured) {
                 const f = config.featured;
@@ -755,7 +821,7 @@
                 const el = document.createElement('div');
                 el.className = 'app-feature';
                 el.innerHTML = `
-                    <a href="${f.links[0].url}" class="app-feature-shot" target="_blank" rel="noopener">
+                    <a href="${f.appUrl}" class="app-feature-shot" target="_blank" rel="noopener">
                         <img src="${f.screenshot}" alt="${f.title}のゲーム画面" width="2868" height="1320">
                     </a>
                     <div class="app-feature-body">
@@ -772,10 +838,7 @@
                         </div>` : ''}
                         <p class="app-desc">${f.description}</p>
                         ${videoEmbed(f.video)}
-                        <span class="app-platform"><i class="fa-brands fa-apple"></i> ${f.platform}</span>
-                        <div class="app-feature-links">
-                            ${f.links.map(l => `<a href="${l.url}" class="app-link" target="_blank" rel="noopener">${l.label}</a>`).join('')}
-                        </div>
+                        ${ctaBlock(f)}
                     </div>
                 `;
                 worksCont.appendChild(el);
@@ -793,11 +856,7 @@
                     <p class="app-subtitle">${app.subtitle}</p>
                     <p class="app-desc">${app.description}</p>
                     ${videoEmbed(app.video)}
-                    <span class="app-platform"><i class="fa-brands fa-apple"></i> ${app.platform}</span>
-                    <div class="app-feature-links">
-                        <a href="${app.appUrl}" class="app-link" target="_blank" rel="noopener">App Storeで見る →</a>
-                        ${(app.links || []).map(l => `<a href="${l.url}" class="app-link" target="_blank" rel="noopener">${l.label}</a>`).join('')}
-                    </div>
+                    ${ctaBlock(app)}
                 `;
 
                 worksCont.appendChild(el);
